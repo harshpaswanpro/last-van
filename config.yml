@@ -1,0 +1,25 @@
+# One fulfilment centre, many brands, three courier vans that leave whether you are
+# ready or not. The question is not how fast you pick. It is what you pick next.
+hours: 10            # 9 a.m. to 7 p.m.
+perHour: 200         # orders arriving in an average hour
+rush: 0.42           # share of the day's orders that land in the afternoon push
+brands: 14           # D2C brands sharing the floor
+zones: 8             # aisles the pick faces sit in
+pickers: 9
+pickMin: 1.9         # minutes to pick one order, once you are at the right zone
+walkMin: 2.6         # minutes to walk to another zone
+batch: 12            # orders a picker carries in one trip
+packMin: 1.1         # minutes to pack and label one order
+packers: 9
+cutoffs: [13.0, 16.5, 19.0]   # when the three vans leave
+lateRs: 34           # what a missed same-day dispatch costs the brand, on average
+hourRs: 180          # an hour of labour
+rules:
+  fifo: {name: "Oldest order first"}
+  cutoff: {name: "Nearest cut-off first"}
+  zone: {name: "Batch by aisle: fewest steps"}
+  window: {name: "Batch by aisle, inside the next cut-off"}
+team: [8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22]
+target: 0.95        # the service level the brands are promised
+runs: 40
+ladderRuns: 14
